@@ -14,8 +14,8 @@ export const Route = createFileRoute("/produtos")({
   head: () =>
     pageHead(
       "/produtos",
-      "Peças e Utilidades para Casa em Salto | Salto Lar",
-      "Encontre peças e utilidades para casa em Salto na Salto Lar: panela de pressão, copos de liquidificador e chuveiros. Consulte a peça pelo WhatsApp.",
+      "Produtos e Peças de Reposição | Salto Lar",
+      "Veja utilidades domésticas, borrachas de panela, acessórios e peças de reposição na Salto Lar. Consulte opções e fale direto com a equipe.",
     ),
   component: Produtos,
 });
@@ -31,14 +31,23 @@ const itens = [
   { img: caixas.url, title: "Caixas de isopor", text: "Do 3 ao 45 litros." },
 ];
 
+const categorias = [
+  { title: "Peças de reposição e borrachas de panela", text: "Confira peças para panela de pressão, liquidificador, chuveiro e aspirador. Envie a marca, o modelo e uma foto para consultar o encaixe correto.", items: itens.slice(0, 4), cta: "Conferir minha peça" },
+  { title: "Cozinha e preparo", text: "Churrasqueiras, fogareiros e opções para a mesa. Fale com a equipe para conferir modelos, medidas e disponibilidade.", items: [itens[5], itens[6]], cta: "Consultar itens de cozinha" },
+  { title: "Acessórios e utilidades da casa", text: "Pés, rodízios, puxadores e dobradiças para móveis, além de caixas de isopor. Consulte as opções para o que você precisa em casa.", items: [itens[4], itens[7]], cta: "Consultar utilidades" },
+];
+
 function Produtos() {
   return (
     <>
-      <PageHero eyebrow="Produtos e peças" title="Peças e utilidades para casa em Salto, SP" text="Aquela pecinha que ninguém tem? Provavelmente está aqui. Mande uma foto pelo WhatsApp e a gente confere antes de você vir." />
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <h2 className="font-display text-3xl font-semibold text-brand-deep">Peças e utilidades para casa em Salto</h2>
+      <PageHero eyebrow="Utilidades domésticas em Salto" title="Produtos e Peças de Reposição" text="Como saber se a peça serve? Envie pelo WhatsApp uma foto, a marca e o modelo do produto. Para liquidificadores, você também pode trazer a base à loja. A equipe confere a compatibilidade e a disponibilidade antes de você comprar." />
+      <div className="mx-auto max-w-6xl px-5 pt-8"><WhatsCta text="Conferir compatibilidade" /></div>
+      {categorias.map((categoria) => (
+      <section key={categoria.title} className="mx-auto max-w-6xl px-5 py-14">
+        <h2 className="font-display text-3xl font-semibold text-brand-deep">{categoria.title}</h2>
+        <p className="mt-4 max-w-3xl text-muted-foreground">{categoria.text}</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {itens.map((c) => (
+          {categoria.items.map((c) => c && (
             <article key={c.title} className="overflow-hidden rounded-2xl border border-border bg-card">
               <img src={c.img} alt={c.title} loading="lazy" decoding="async" width={768} height={1024} className="aspect-[4/5] w-full object-cover" />
               <div className="p-4">
@@ -48,7 +57,9 @@ function Produtos() {
             </article>
           ))}
         </div>
+        <div className="mt-8"><WhatsCta text={categoria.cta} /></div>
       </section>
+      ))}
       <section className="bg-primary text-primary-foreground">
         <div className="mx-auto max-w-4xl px-5 py-14 text-center">
           <h2 className="font-display text-3xl font-semibold">Não achou o que procura?</h2>

@@ -6,35 +6,41 @@ export const Route = createFileRoute("/cidades-atendidas")({
   head: () =>
     pageHead(
       "/cidades-atendidas",
-      "Conserto de Panela em Salto e Região | Salto Lar",
-      "A Salto Lar atende clientes de Salto, Itu, Indaiatuba, Porto Feliz, Elias Fausto e Cabreúva com conserto de panela de pressão e peças para casa.",
+      "Cidades Atendidas pela Salto Lar | Utilidades Domésticas e Reposição",
+      "Confira as cidades e regiões atendidas pela Salto Lar. Encontre utilidades domésticas, peças de reposição e atendimento direto para a sua casa.",
     ),
   component: Cidades,
 });
 
 const detalhes: Record<string, string> = {
-  Salto: "Estamos no Centro de Salto, na R. Nove de Julho. Passe no balcão ou mande foto pelo WhatsApp.",
-  Itu: "A poucos minutos de Itu. Muitos clientes de Itu trazem a panela de pressão para conserto e levam no mesmo dia.",
-  Indaiatuba: "Clientes de Indaiatuba podem confirmar a peça pelo WhatsApp antes de vir, para não perder a viagem.",
-  "Porto Feliz": "Atendemos Porto Feliz com peças de panela, copos de liquidificador e resistências.",
-  "Elias Fausto": "De Elias Fausto, mande a foto da peça e a gente separa para você retirar.",
-  Cabreúva: "Clientes de Cabreúva encontram aqui as pecinhas difíceis de achar para casa.",
+  Salto: "Estamos na R. Nove de Julho, 849, no Centro. Consulte utilidades domésticas e peças de reposição ou passe no balcão.",
+  Itu: "Está em Itu? Envie uma foto da peça ou diga o que procura. Confirme a disponibilidade antes de visitar nossa loja em Salto.",
+  Indaiatuba: "De Indaiatuba, consulte borrachas de panela, copos de liquidificador e outros itens pelo WhatsApp antes de vir.",
+  "Porto Feliz": "Clientes de Porto Feliz podem consultar peças de panela, resistências e utilidades para o dia a dia diretamente com a equipe.",
+  "Elias Fausto": "Está em Elias Fausto? Mande a foto e o modelo da peça para conferir as opções e combinar a retirada na loja.",
+  Cabreúva: "De Cabreúva, fale com a equipe para encontrar peças de reposição e utilidades domésticas. Confira as opções antes de sair de casa.",
 };
 
 function Cidades() {
   return (
     <>
-      <PageHero eyebrow="Cidades atendidas" title="Conserto de panela de pressão em Salto e região" text="Somos de Salto, mas recebemos clientes de toda a região. Confirme pelo WhatsApp se temos a peça e venha buscar." />
+      <PageHero eyebrow="Salto e região" title="Cidades Atendidas pela Salto Lar" text="Atendemos na nossa loja em Salto e recebemos clientes das cidades vizinhas. Diga sua cidade e envie uma foto da peça pelo WhatsApp: a equipe confere as opções e a disponibilidade antes de você vir." />
       <section className="mx-auto max-w-6xl px-5 py-14">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="font-display text-3xl font-semibold text-brand-deep">Utilidades domésticas e reposição em Salto e cidades vizinhas</h2>
+        <p className="mt-4 max-w-3xl text-muted-foreground">Borrachas de panela, copos de liquidificador, acessórios e itens para casa: consulte diretamente com a equipe, sem precisar fazer a viagem antes de conferir.</p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CIDADES.map((c) => (
-            <article key={c} className="rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-display text-2xl font-semibold text-primary">Conserto de panela de pressão: clientes de {c}</h2>
+            <article key={c} className="flex flex-col items-start rounded-2xl border border-border bg-card p-6">
+              <h3 className="font-display text-2xl font-semibold text-primary">{c}</h3>
               <p className="mt-2 text-muted-foreground">{detalhes[c]}</p>
+              <div className="mt-auto pt-5"><WhatsCta text="Consultar disponibilidade" /></div>
             </article>
           ))}
         </div>
-        <div className="mt-10 text-center"><WhatsCta text="Confirmar peça antes de vir" /></div>
+        <div className="mt-10 text-center">
+          <p className="mb-5 text-muted-foreground">Sua cidade não está na lista? Fale com a gente para consultar o atendimento.</p>
+          <WhatsCta text="Falar com a equipe" />
+        </div>
       </section>
     </>
   );
